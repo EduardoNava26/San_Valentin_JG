@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>San Valentín 💌</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      font-family: 'Arial', sans-serif;
+      color: #fff;
+      text-align: center;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.15);
+      padding: 40px;
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+      max-width: 400px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      animation: fadeIn 1.5s ease;
+    }
+
+    h1 {
+      margin-bottom: 15px;
+      font-size: 2rem;
+    }
+
+    p {
+      font-size: 1.1rem;
+      margin-bottom: 30px;
+    }
+
+    button {
+      background: #fff;
+      color: #ff4f81;
+      border: none;
+      padding: 12px 25px;
+      margin: 10px;
+      border-radius: 30px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      background: #ffe3ec;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card" id="card"></div>
+
+  <script>
+    const card = document.getElementById("card");
+
+    const initialContent = `
+      <h1>Para: Julieta Grajales ❤️</h1>
+      <p>
+        Últimamente me gusta mucho pasar tiempo contigo,<br>
+        así que quería preguntarte si...
+      </p>
+      <h2>¿Quieres ser mi San Valentín? 🌹</h2>
+      <button onclick="sayYes()">Sí 🙂‍↔️</button>
+      <button onclick="sayNo()">No 😢</button>
+    `;
+
+    card.innerHTML = initialContent;
+
+    function sayYes() {
+    document.getElementById("card").innerHTML = `
+      <img 
+        src="Julieta.jpeg"
+        alt="Nosotros 💕"
+        style="
+          width: 100%;
+          max-width: 280px;
+          border-radius: 20px;
+          margin: 20px 0;
+          box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+        "
+      >
+      <p>
+        Entonces ya es una cita 💕<br><br>
+        Gracias por decir que sí.
+      </p>
+      <button onclick="goBack()">Volver al inicio 🔄</button>
+    `;
+  }
+
+    function sayNo() {
+      card.innerHTML = `
+        <p>
+          ¿Estás súper segura que no?
+        </p>
+        <button onclick="goBack()">Ya lo reconsideré :)</button>
+      `;
+    }
+
+    function goBack() {
+      card.innerHTML = initialContent;
+    }
+  </script>
+
+</body>
+</html>
